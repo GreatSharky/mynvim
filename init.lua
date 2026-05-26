@@ -605,7 +605,6 @@ require('lazy').setup({
       ---@type table<string, vim.lsp.Config>
       local servers = {
         clangd = {},
-        -- clang-format = {},
         cmakelang = {},
         -- gopls = {},
         -- pyright = {},

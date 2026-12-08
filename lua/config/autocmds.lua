@@ -9,3 +9,11 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function() vim.hl.on_yank() end,
 })
+
+-- Reload files changed outside Neovim, for example by Claude or `git switch`
+--  See `:help :checktime`
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'TermLeave' }, {
+  desc = 'Reload files changed outside Neovim',
+  group = vim.api.nvim_create_augroup('reload-changed-files', { clear = true }),
+  command = 'silent! checktime',
+})
